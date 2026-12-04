@@ -14,6 +14,9 @@ A repurposed office PC converted into a Proxmox VE virtualization server, with a
 | Status | Phase 1 complete, Phase 2 in planning |
 | Started | [04.12.2026] |
 
+![Proxmox dashboard](images/Proxmox%20summary%20dashboard.png)
+*Proxmox VE 9.3.1 on the i3-4130 with 7.66 GiB RAM, booting in Legacy BIOS mode.*
+
 ## Hardware
 
 | Component | Spec |
