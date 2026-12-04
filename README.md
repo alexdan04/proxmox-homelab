@@ -33,6 +33,9 @@ A repurposed office PC converted into a Proxmox VE virtualization server, with a
 - No GPU, so the machine is suited to headless, VPS-style workloads (containers, lightweight VMs, network services) rather than transcoding or graphical work.
 - No BIOS changes were needed. Virtualization support was already available.
 
+![Disks view](images/Storage%20view.png)
+*480 GB SSD (BIOS boot, EFI, LVM) and a 500 GB HDD formatted ext4 for backups. Both pass SMART.*
+
 ## Network Layout
 
 Only one Ethernet cable was available in the room, so an unmanaged switch splits the connection between my main PC and the server.
@@ -49,6 +52,14 @@ flowchart LR
 
 - The Proxmox host uses a **static IP** configured on the host itself.
 - All real IP addresses, hostnames and keys are redacted in this repository.
+
+## Tailscale Container
+
+![Tailscale container](images/Container%20Summary.png)
+*LXC 100: unprivileged Debian 13 container with 1 vCPU and 512 MiB RAM, running Tailscale as an exit node.*
+
+![TUN passthrough config](images/lxc%20tun%20config.png)
+*Line 13 confirms the container is unprivileged. Lines 14-15 are the TUN passthrough. Lines 31-33 are the same settings stored inside `[Snapshot01]`, because Proxmox keeps snapshots in the same config file.*
 
 ## Documentation Index
 
